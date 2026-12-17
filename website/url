@@ -1,0 +1,1 @@
+UPDATE `products` SET `image_url`='https://i.postimg.cc/jCDT4r1c/SPINACH-1-ST.png' WHERE id=42
