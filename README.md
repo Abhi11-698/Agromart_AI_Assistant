@@ -36,11 +36,10 @@ from that data, so nothing is invented.
 - Secrets (`.env`, real `chatbot_config.php`) are not in this repo
 
 ## Repository layout
-```
-website/            AgroMart site (clone) with the chatbot added
-chatbot-backend/    Python chatbot server (app/, docs/database_setup.sql, .env.example)
-website/chatbot_api.php       Bridge: reads the PHP session, forwards messages to FastAPI
-website/chatbot_widget.php    Floating chat button and window
+website/                      AgroMart site (clone) with the chatbot added
+  chatbot_api.php             Bridge: reads the PHP session, forwards messages to FastAPI
+  chatbot_widget.php          Floating chat button and window
+chatbot-backend/              Python chatbot server (app/, docs/database_setup.sql, .env.example)
 ```
 
 ## Quick setup (XAMPP, macOS)
