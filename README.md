@@ -1,14 +1,15 @@
 # AgroMart AI Shopping Assistant
 
-A shopping assistant chatbot for **AgroMart**, an agricultural e-commerce website
-(seeds, fertilizers, pesticides, irrigation). Customers can ask about products, prices,
-stock, delivery and ordering, and see their own cart and orders.
+**AgroMart: Empowering Agriculture, Connecting Farmers.**
+
+An agricultural e-commerce platform with a built-in shopping assistant, built together by
+**Seema Targhale** and **Abhijeet Ghanwat**.
 
 ## Credits
-- **AgroMart website** (PHP, HTML, CSS, JavaScript, MySQL): built by **Seema Targhale**(https://github.com/SeemaTarghale/AgroMart_Website.git))
-- **Chatbot** (Python/FastAPI backend, PHP bridge, chat widget): built by **Abhijeet Ghanwat** (https://github.com/Abhi11-698/Agromart_AI_Assitant.git)
+Built together by **Seema Targhale** and **Abhijeet Ghanwat**(https://github.com/Abhi11-698/Agromart_AI_Assistant).
 
-The chatbot was added to a separate copy of the website. The original site and database were never changed.
+Stack: PHP, JavaScript and MySQL for the store; Python and FastAPI for the assistant.
+The assistant was added to a separate copy of the website; the original site and database were not modified.
 
 ## Features
 - Find products by name, brand or category, with price, pack size and listed stock
@@ -38,6 +39,8 @@ from that data, so nothing is invented.
 ```
 website/            AgroMart site (clone) with the chatbot added
 chatbot-backend/    Python chatbot server (app/, docs/database_setup.sql, .env.example)
+website/chatbot_api.php       Bridge: reads the PHP session, forwards messages to FastAPI
+website/chatbot_widget.php    Floating chat button and window
 ```
 
 ## Quick setup (XAMPP, macOS)
