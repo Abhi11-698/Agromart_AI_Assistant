@@ -6,7 +6,7 @@ An agricultural e-commerce platform with a built-in shopping assistant, built to
 **Seema Targhale** and **Abhijeet Ghanwat**.
 
 ## Credits
-Built together by **Seema Targhale** and **Abhijeet Ghanwat**(https://github.com/Abhi11-698/Agromart_AI_Assistant).
+Built together by **Seema Targhale** and **Abhijeet Ghanwat** (https://github.com/Abhi11-698/Agromart_AI_Assistant).
 
 Stack: PHP, JavaScript and MySQL for the store; Python and FastAPI for the assistant.
 The assistant was added to a separate copy of the website; the original site and database were not modified.
