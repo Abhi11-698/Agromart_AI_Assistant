@@ -6,7 +6,7 @@ stock, delivery and ordering, and see their own cart and orders.
 
 ## Credits
 - **AgroMart website** (PHP, HTML, CSS, JavaScript, MySQL): built by **Seema Targhale** ([GitHub link])
-- **Chatbot** (Python/FastAPI backend, PHP bridge, chat widget): built by **Abhijeet Ghanwat** ([GitHub link])
+- **Chatbot** (Python/FastAPI backend, PHP bridge, chat widget): built by **Abhijeet Ghanwat** (https://github.com/Abhi11-698/Agromart_AI_Assitant.git)
 
 The chatbot was added to a separate copy of the website. The original site and database were never changed.
 
