@@ -1,44 +1,59 @@
-# AgroMart AI Chatbot
+# AgroMart AI Shopping Assistant
 
-An AgroMart-only shopping assistant for the cloned site at
-http://localhost/agromart_chatbot/ (database: agromart_chatbot).
-The original agromart site and database are untouched.
+A shopping assistant chatbot for **AgroMart**, an agricultural e-commerce website
+(seeds, fertilizers, pesticides, irrigation). Customers can ask about products, prices,
+stock, delivery and ordering, and see their own cart and orders.
+
+## Credits
+- **AgroMart website** (PHP, HTML, CSS, JavaScript, MySQL): built by **Seema Targhale** ([GitHub link])
+- **Chatbot** (Python/FastAPI backend, PHP bridge, chat widget): built by **Abhijeet Ghanwat** ([GitHub link])
+
+The chatbot was added to a separate copy of the website. The original site and database were never changed.
+
+## Features
+- Find products by name, brand or category, with price, pack size and listed stock
+- Answer delivery, payment and "how do I order" questions using only verified website facts
+- Give page links (products, seeds, cart, orders, profile, login)
+- Show a logged-in customer's **own** cart, orders and saved address
+- Say order tracking is coming soon, and show the current order status
+- Politely refuse anything not about AgroMart
 
 ## How it works
-Browser widget (chatbot_widget.php) -> chatbot_api.php (reads the PHP session)
--> FastAPI on 127.0.0.1:8000 (/chat, secret-protected) -> MySQL (read-only user).
-No AI model is used: a rule-based intent matcher picks one fixed intent, and
-fixed SQL queries and verified facts produce the reply. Anything unrecognised
-gets the polite "I can only help with AgroMart" reply.
+A **rule-based** assistant (no AI language model):
 
-## Starting it after a restart
-1. Open XAMPP and start Apache and MySQL.
-2. In Terminal:
-       cd ~/agromart-ai-chatbot
-       source venv/bin/activate
-       uvicorn app.main:app --reload --port 8000
-3. Open http://localhost/agromart_chatbot/ (use localhost, not 127.0.0.1).
+```
+Chat widget -> chatbot_api.php (reads PHP session) -> FastAPI (shared secret) -> MySQL (read-only)
+```
 
-## Files
-- app/main.py            FastAPI app (only /health and /chat)
-- app/routes/chat.py     /chat route, checks the shared secret
-- app/services/intent_service.py   rule-based intents and synonyms
-- app/services/reply_service.py    builds replies from data
-- app/services/product_service.py  product queries
-- app/services/user_service.py     cart, orders, profile (by session user id)
-- app/services/facts.py            verified website facts
-- .env                   database login and BRIDGE_SECRET (never share)
+Each message is matched to a fixed intent, which runs an approved query. Replies are built only
+from that data, so nothing is invented.
 
-Site side (in /Applications/XAMPP/htdocs/agromart_chatbot/):
-chatbot_api.php, chatbot_widget.php, config/chatbot_config.php
+## Privacy and safety
+- Customer identity comes only from the server-side session, never from the browser
+- Read-only MySQL user that cannot read passwords or emails
+- Replies shown as plain text; the bot never adds to cart, places or cancels orders
+- Secrets (`.env`, real `chatbot_config.php`) are not in this repo
 
-## Safety rules
-- Customer identity comes only from the PHP session, never from the browser.
-- chatbot_ro MySQL user is SELECT-only and cannot read users.password or email.
-- Replies are shown as plain text; only known page names become links.
-- Not claimed: order tracking (coming soon), payment methods, delivery times.
+## Repository layout
+```
+website/            AgroMart site (clone) with the chatbot added
+chatbot-backend/    Python chatbot server (app/, docs/database_setup.sql, .env.example)
+```
+
+## Quick setup (XAMPP, macOS)
+1. Put `website` in `htdocs`, create a database with the tables `products`, `users`, `cart`,
+   `orders`, `order_items`, and set its name in `config/database.php`.
+2. Run `chatbot-backend/docs/database_setup.sql` in phpMyAdmin (change the password first).
+3. In `chatbot-backend`: `python3 -m venv venv`, `source venv/bin/activate`,
+   `pip install fastapi "uvicorn[standard]" pymysql python-dotenv`
+4. Copy `.env.example` to `.env`, and `config/chatbot_config.example.php` to
+   `config/chatbot_config.php`, using the **same secret** (`openssl rand -hex 24`).
+5. Add `<?php include __DIR__ . "/chatbot_widget.php"; ?>` before `</body>` on each page.
+6. Start Apache and MySQL in XAMPP, then run `uvicorn app.main:app --reload --port 8000`.
+7. Open `http://localhost/agromart_chatbot/` (use `localhost`, not `127.0.0.1`).
 
 ## Known limits
-- Stock numbers are what the site lists; checkout does not reduce them.
-- Many products have no description; the bot says so.
-- Local development only; not deployed.
+- Listed stock is not reduced at checkout
+- Some products have no description
+- Order tracking is not built yet; no payment methods are shown on the site
+- Local development only; review security before any real deployment
